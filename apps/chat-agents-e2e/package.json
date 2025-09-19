@@ -1,0 +1,26 @@
+{
+  "name": "@chat-agents/chat-agents-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@chat-agents/chat-agents"
+    ],
+    "targets": {
+      "e2e": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "options": {
+          "jestConfig": "apps/chat-agents-e2e/jest.config.ts",
+          "passWithNoTests": true
+        },
+        "dependsOn": [
+          "@chat-agents/chat-agents:build",
+          "@chat-agents/chat-agents:serve"
+        ]
+      }
+    }
+  }
+}
